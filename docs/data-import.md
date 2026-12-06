@@ -1,7 +1,7 @@
 # Importing the "Градина" Google Doc
 
 The existing doc (about 52,000 characters of text plus images) is the starting
-dataset. The import is one-time and supervised: everything uncertain goes to a
+dataset. The import is supervised and can be re-run until switch-over (Q5): everything uncertain goes to a
 review list instead of being guessed silently.
 
 ## What is in the doc and where it goes
@@ -62,5 +62,8 @@ Normalized through an alias table that the user confirms.
 3. Show a review screen: confirm / fix / skip each uncertain record.
 4. Load into the database. The original text of each entry stays attached, so
    nothing is lost even if parsing was imperfect.
-5. Keep the Google Doc read-only as an archive (or continue using it; see
-   open questions).
+5. Re-run as needed while the app is built: records are matched by their
+   source line, so a re-run adds only new entries and keeps earlier review
+   decisions.
+6. Final import at switch-over; then the Google Doc becomes a read-only
+   archive (decided Q5).

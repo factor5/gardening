@@ -64,7 +64,7 @@ advice to check against the product label.
 
 | # | Feature | Priority |
 | --- | --- | --- |
-| D1 | One-time import of the Google Doc with a review step for unclear entries | Must |
+| D1 | Import of the Google Doc with a review step for unclear entries; re-runnable until switch-over (Q5) | Must |
 | D2 | Export everything (JSON + Markdown/CSV) | Must |
 | D3 | Automatic backups | Must |
 
@@ -75,4 +75,4 @@ advice to check against the product label.
 | G1 | Responsive web UI, works well on a phone; keeps an unsent entry in the browser if the signal drops (Q2) | Must |
 | G2 | Dark theme (and light) | Must |
 | G3 | Single private login for the owner (decided Q1) | Must |
-| G4 | UI language (BG / EN) | Open question |
+| G4 | UI in Bulgarian and English with a language switch; Bulgarian default (decided Q3) | Must |

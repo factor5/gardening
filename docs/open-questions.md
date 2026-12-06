@@ -5,14 +5,6 @@ date, the answer and the reason.
 
 ## Open
 
-### Q3. UI language
-Bulgarian only, or Bulgarian + English? (The data itself is Bulgarian either
-way.)
-
-### Q5. Future of the Google Doc
-One-time migration after which the app replaces the doc, or should the doc
-stay in use alongside the app (requiring repeated sync)?
-
 ### Q7. Plot map
 Is a visual map of the garden with plants placed on it wanted, or is a text
 location ("до оградата", "леха 2") enough? If wanted: drawn in the app, or a
@@ -69,7 +61,7 @@ sending garden data to a provider. The journal is useful on its own.
 
 **Consequences:** Phase 1 has no runtime LLM dependency. The data model keeps
 the original text and sources of entries so C4, F4 and R4 can be added in
-Phase 2/3. The one-time Google Doc import (D1) may still use an LLM pass,
+Phase 2/3. The Google Doc import (D1) may still use an LLM pass,
 run offline and checked in the review step.
 
 ### Q9. Tech stack (decided 2026-12-06)
@@ -98,3 +90,28 @@ plan's 3 MiB compressed limit for server code.
 Workers size) are checked again before building. Backups export data tables
 only; the search index is rebuilt from them, since D1 cannot re-import an
 export that contains FTS5 tables.
+
+### Q3. UI language (decided 2026-12-06)
+**Answer:** Bulgarian and English, with a language switch from the start.
+
+**Reason:** The owner wants both. The data itself stays in Bulgarian; only
+menus, buttons, labels and messages are translated.
+
+**Consequences:** All UI text lives in translation files from the first
+screen; no hard-coded strings. Dates and numbers follow the chosen language.
+Bulgarian is the default. Content (plant, product and note text) is not
+translated. G4 becomes a Phase 1 *Must*.
+
+### Q5. Future of the Google Doc (decided 2026-12-06)
+**Answer:** Import, then archive. The doc stays in use while the app is
+built; the import can be re-run until switch-over. After a final import the
+doc becomes a read-only archive and the app is the only place to write.
+
+**Reason:** Two places in use at once would need ongoing sync, duplicate
+detection and conflict handling. A single switch-over avoids all of that
+without losing anything written in the meantime.
+
+**Consequences:** The import (D1) must be re-runnable: each imported record
+keeps its source line, so a re-run adds only new entries and keeps decisions
+already made in the review step. Phase 1 is done when the final import has
+run and a month of garden work is logged only in the app.
