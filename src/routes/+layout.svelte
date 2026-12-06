@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import { m } from '#lib/paraglide/messages.js';
 	import { getLocale, locales, setLocale } from '#lib/paraglide/runtime.js';
 	import type { Theme } from '#lib/theme.ts';
@@ -11,6 +12,16 @@
 
 	// svelte-ignore state_referenced_locally
 	let theme = $state<Theme>(data.theme);
+
+	const sections = $derived([
+		{ href: resolve('/plants'), label: m.nav_plants() },
+		{ href: resolve('/species'), label: m.nav_species() },
+		{ href: resolve('/locations'), label: m.nav_locations() },
+		{ href: resolve('/products'), label: m.nav_products() },
+		{ href: resolve('/notes'), label: m.nav_notes() }
+	]);
+	const isCurrent = (href: string) =>
+		page.url.pathname === href || page.url.pathname.startsWith(`${href}/`);
 
 	function toggleTheme() {
 		theme = theme === 'dark' ? 'light' : 'dark';
@@ -31,9 +42,7 @@
 			<img src={icon} alt="" class="size-7" />
 			{m.app_name()}
 		</a>
-		<nav aria-label={m.nav_main()} class="flex-1">
-			<a href={resolve('/')} class="px-2 text-sm hover:underline">{m.nav_home()}</a>
-		</nav>
+		<span class="flex-1"></span>
 		<label class="sr-only" for="lang">{m.language()}</label>
 		<select
 			id="lang"
@@ -55,6 +64,21 @@
 			<span aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
 		</button>
 	</div>
+	<nav aria-label={m.nav_main()} class="mx-auto max-w-4xl overflow-x-auto px-2">
+		<ul class="flex gap-1 pb-2 text-sm whitespace-nowrap">
+			{#each sections as s (s.href)}
+				<li>
+					<a
+						href={s.href}
+						aria-current={isCurrent(s.href) ? 'page' : undefined}
+						class="block rounded-md px-3 py-1.5 hover:bg-stone-100 aria-[current=page]:bg-green-700 aria-[current=page]:text-white dark:hover:bg-stone-800"
+					>
+						{s.label}
+					</a>
+				</li>
+			{/each}
+		</ul>
+	</nav>
 </header>
 
 <main class="mx-auto max-w-4xl px-4 py-6">

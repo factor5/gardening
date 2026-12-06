@@ -24,7 +24,9 @@ export default defineConfig({
 			outdir: './src/lib/paraglide',
 			emitTsDeclarations: true,
 			// No language prefix in URLs; the choice is kept in a cookie. Bulgarian by default (Q3).
-			strategy: ['cookie', 'baseLocale']
+			strategy: ['cookie', 'baseLocale'],
+			// Same layout as `npm run i18n`, so a check run does not break a running dev server.
+			outputStructure: 'message-modules'
 		})
 	],
 	test: {

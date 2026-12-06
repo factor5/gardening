@@ -28,7 +28,8 @@ CREATE TABLE `activity_target` (
 	`activity_id` integer NOT NULL,
 	`target_type` text NOT NULL,
 	`target_id` integer NOT NULL,
-	PRIMARY KEY(`activity_id`, `target_type`, `target_id`),
+	`target_key` text DEFAULT '' NOT NULL,
+	PRIMARY KEY(`activity_id`, `target_type`, `target_id`, `target_key`),
 	FOREIGN KEY (`activity_id`) REFERENCES `activity`(`id`) ON UPDATE no action ON DELETE cascade
 );
 --> statement-breakpoint
@@ -73,7 +74,8 @@ CREATE TABLE `note_link` (
 	`note_id` integer NOT NULL,
 	`target_type` text NOT NULL,
 	`target_id` integer NOT NULL,
-	PRIMARY KEY(`note_id`, `target_type`, `target_id`),
+	`target_key` text DEFAULT '' NOT NULL,
+	PRIMARY KEY(`note_id`, `target_type`, `target_id`, `target_key`),
 	FOREIGN KEY (`note_id`) REFERENCES `note`(`id`) ON UPDATE no action ON DELETE cascade
 );
 --> statement-breakpoint

@@ -34,6 +34,10 @@ is typed twice.
 **Done when:** the whole doc imports, the review list can be worked through,
 and plants, products and notes can be browsed and edited.
 
+**Progress:** app skeleton, login check, BG/EN and themes (PR #2); pages to
+browse and edit species, varieties, plants, locations, products and notes
+(PR #3). Next: the import with its review screen, then nightly backups.
+
 ### 1b. Logging and timeline
 
 - Activity logging, phone-first, with quick free-text notes (C1, C2, C3)
