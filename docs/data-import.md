@@ -75,7 +75,70 @@ The doc was read in full before building the 1a pages. What it changed:
 - **Privacy:** this repository is public. The doc's contents stay out of it:
   the import reads the doc at run time, and tests use made-up entries.
 
-## Approach
+## How the import works (built 2026-12-06)
+
+1. **Export the doc** as Markdown: in Google Docs, *File → Download →
+   Markdown (.md)*. The HTML export would give each heading an id to link
+   to, but for this doc it is too large to fetch; records therefore link to
+   the doc as a whole and keep their original line.
+2. **Read it** on a computer:
+   `npm run import -- Градина.md --doc-url <link to the doc>`.
+   This writes `import/bundle.json`, `import/import.sql` and
+   `import/report.md`. The `import/` folder holds the doc's contents and is
+   ignored by git.
+3. **Load it**: `npm run import:apply:local` for the dev database,
+   `npm run import:apply:remote` for the deployed one.
+4. **Review** the uncertain lines at `/import` in the app.
+
+The reading is rule-based (`src/lib/import/`). The planned LLM pass was not
+needed for this doc: the rules plus the review screen cover it, and the
+import stays repeatable and free to run.
+
+### What becomes what
+
+| In the doc | Becomes |
+| --- | --- |
+| Dated log line, every word known, date clear | Activities (one per kind of work in the line), with products, doses and targets |
+| Planting line ("засадени ...") that reads cleanly | Plants (species, variety, count, place, planted date) and a planting activity; vegetables are targets, not plants |
+| Order table row | Fills the matching plant's source, price, currency, order number and link; the variety gets the nursery link |
+| "До вратата: ..." lists, blueberry rows | Sets the matching plant's location |
+| Numbered product groups ("Група препарати за ...") | Products with kind and what they are used against |
+| Ripening list, variety headings ("#### ЛОЗА МОЛДОВА", "### Американска боровинка Дюк /…/") | Varieties with ripening and traits; a heading with only a Latin name sets the species' Latin name |
+| Other sections | One note per section, linked to the species and categories named in it |
+| Капково | Left out (dropped from Phase 1) |
+
+Everything else goes to review, with the import's best guess.
+
+### Review
+
+| Reason | Example | What the screen offers |
+| --- | --- | --- |
+| Day and month either way round | "07.09" between June and October entries | Both readings, or another date |
+| No date, or "????" | "торене: NPK" | The previous entry's date, or another date |
+| Marked unsure, or exceptions | "?", "…", "(без лозите и вишна)" | The activity, editable |
+| Unknown words | "махнах листата" | The activity, editable, or skip |
+| Plants not read with confidence | "2бр круши, конферанс (външна) и ..." | One row per plant: species, variety, count, place, label |
+| Moving existing plants | "преместен бадем ..." | A transplant activity |
+| Which plant, or no plant | an order row with no planting entry | Pick a plant, or create one |
+
+**How dates are decided.** A date is taken when only one reading is a real
+date ("21.10"), or when only one reading keeps the year's entries in order
+("03.05" between 28 February and 16 March). When both keep the order, the
+year's own habit decides, if at least three of its clear dates use one
+order (80% or more). Otherwise the line goes to review.
+
+**Re-running.** Each line gets a key from its section and text. Every row
+the import writes, and every line sent to review, is remembered in the
+`import_seen` table; a later run skips them. So:
+
+- new lines in the doc are added;
+- records edited or deleted in the app are not touched or brought back;
+- review decisions are kept;
+- order rows only fill a plant's empty fields;
+- a line edited in the doc counts as a new line (its old record stays).
+
+## Approach (as planned)
+
 
 1. Export the doc (text + images).
 2. Parse it with a script plus an LLM pass that proposes structured records,

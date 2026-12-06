@@ -74,6 +74,18 @@ Cloudflare recommends, so an address that is accidentally not behind Access
 refuses every page instead of serving garden data. Static files (scripts,
 styles, icons) hold no garden data.
 
+## Google Doc import
+
+See [data-import.md](data-import.md). In short:
+
+```sh
+npm run import -- Градина.md --doc-url <link to the doc>
+npm run import:apply:local     # or import:apply:remote
+```
+
+Then work through `/import` in the app. Unit tests use made-up entries
+only; the doc's contents never go into the repository.
+
 ## Free plan limits (checked 2026-12-06)
 
 | Limit | Free plan |
