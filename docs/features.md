@@ -14,7 +14,7 @@ See [ROADMAP.md](../ROADMAP.md) for phases.
 | C4 | Plain-language entry ("днес пръсках ябълките със скор и валмек") turned into a structured activity by an LLM, shown for confirmation before saving | Should |
 | C5 | Attach photos to activities and plants | Should |
 | C6 | Voice entry | Later |
-| C7 | Offline capture that syncs later | Open question |
+| C7 | Offline capture that syncs later (decided Q2: not needed; an unsent entry is kept in the browser instead) | Later |
 
 ## Organize
 
@@ -72,7 +72,7 @@ advice to check against the product label.
 
 | # | Feature | Priority |
 | --- | --- | --- |
-| G1 | Responsive web UI, works well on a phone | Must |
+| G1 | Responsive web UI, works well on a phone; keeps an unsent entry in the browser if the signal drops (Q2) | Must |
 | G2 | Dark theme (and light) | Must |
-| G3 | Login / access control | Open question |
+| G3 | Single private login for the owner (decided Q1) | Must |
 | G4 | UI language (BG / EN) | Open question |

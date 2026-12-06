@@ -24,6 +24,7 @@ Capture, organize and find, with all existing history imported.
 - Google Doc import with review (D1)
 - Export and backups (D2, D3)
 - Responsive UI, dark theme (G1, G2)
+- Single private login (G3)
 
 **Done when:** the full Google Doc is imported, and the owner logs a whole month
 of real garden work in the app instead of the doc.
