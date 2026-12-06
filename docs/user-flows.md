@@ -54,6 +54,6 @@ Key things the user does, written as short scenarios. These drive the UI design.
 2. See its notes: spraying scheme, pruning, fertilizing, variety descriptions.
 3. Edit or add a note; optionally mark steps as a scheme that feeds the planner.
 
-## 8. Import the Google Doc (one time)
+## 8. Import the Google Doc (re-runnable until switch-over)
 
 See [data-import.md](data-import.md).

@@ -25,9 +25,11 @@ Capture, organize and find, with all existing history imported.
 - Export and backups (D2, D3)
 - Responsive UI, dark theme (G1, G2)
 - Single private login (G3)
+- Bulgarian and English UI (G4)
 
-**Done when:** the full Google Doc is imported, and the owner logs a whole month
-of real garden work in the app instead of the doc.
+**Done when:** the final import of the Google Doc has run, the doc is archived
+read-only, and the owner logs a whole month of real garden work in the app
+instead of the doc.
 
 ## Phase 2: Planning and rules-based recommendations
 
