@@ -1,0 +1,20 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"app_name": "Градина",
+	"nav_home": "Начало",
+	"nav_main": "Основно меню",
+	"theme_toggle_to_light": "Светла тема",
+	"theme_toggle_to_dark": "Тъмна тема",
+	"language": "Език",
+	"home_title": "Градината накратко",
+	"home_intro": "Растения, видове, места, препарати и бележки в градината.",
+	"count_species": "Видове",
+	"count_varieties": "Сортове",
+	"count_plants": "Растения",
+	"count_locations": "Места",
+	"count_products": "Препарати",
+	"count_notes": "Бележки",
+	"count_activities": "Дейности",
+	"count_review": "За преглед от импорта",
+	"signed_in_as": "Влязъл като {email}"
+}

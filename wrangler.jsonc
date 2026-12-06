@@ -1,0 +1,29 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "gardening",
+	"compatibility_date": "2026-12-06",
+	"compatibility_flags": ["nodejs_als"],
+	"main": ".svelte-kit/cloudflare/_worker.js",
+	"assets": {
+		"binding": "ASSETS",
+		"directory": ".svelte-kit/cloudflare"
+	},
+	"workers_dev": true,
+	// Preview URLs are off: every URL of the app must sit behind Cloudflare Access.
+	"preview_urls": false,
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "gardening",
+			// Replace with the id printed by `npx wrangler d1 create gardening` (docs/development.md).
+			"database_id": "00000000-0000-0000-0000-000000000000",
+			"migrations_dir": "drizzle/migrations"
+		}
+	],
+	"vars": {
+		// Cloudflare Access (G3). Both must be set in production, or every request is refused.
+		// Team domain, e.g. "https://<team>.cloudflareaccess.com"; AUD tag of the Access application.
+		"ACCESS_TEAM_DOMAIN": "",
+		"ACCESS_AUD": ""
+	}
+}

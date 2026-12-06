@@ -10,8 +10,9 @@ It replaces a Google Doc ("Градина") that has been used as a garden journ
 products, care notes by species, and an irrigation parts list. That information
 is valuable but hard to search, link or act on.
 
-> **Status:** specification phase. No application code yet. Nothing is built
-> until the specs below are agreed.
+> **Status:** Phase 1a in progress (garden data and import). The specs are
+> agreed; see [ROADMAP.md](ROADMAP.md). To run the app, see
+> [docs/development.md](docs/development.md).
 
 ## Documents
 
@@ -22,7 +23,8 @@ is valuable but hard to search, link or act on.
 | [docs/features.md](docs/features.md) | Feature list with priorities |
 | [docs/user-flows.md](docs/user-flows.md) | The key things a user does, step by step |
 | [docs/data-import.md](docs/data-import.md) | Migrating the existing Google Doc |
-| [docs/open-questions.md](docs/open-questions.md) | Decisions still to be made |
+| [docs/open-questions.md](docs/open-questions.md) | Decisions made and still to be made |
+| [docs/development.md](docs/development.md) | Running, building and deploying the app |
 | [ROADMAP.md](ROADMAP.md) | Phases and what "done" means for each |
 
 ## How we work
