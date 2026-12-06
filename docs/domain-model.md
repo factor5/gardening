@@ -38,7 +38,7 @@ One physical plant, or a group planted together (e.g. "100 ягоди Клери
 
 - species, variety (may be unknown: "сорт някаква")
 - quantity (default 1)
-- location (see below) and optional position on the plot map
+- location (see below) and optional position on the plot map (Phase 2)
 - planted on (date, possibly approximate: "Април 2021")
 - source / nursery, price, order reference
 - rootstock (e.g. GF for the peach), notes
@@ -52,7 +52,7 @@ Where in the garden something is: a bed (леха), a row along the fence, a
 container, the greenhouse (парник), "outside the fence".
 
 - name, description, optional parent (zone → row → position)
-- optional coordinates on a plot map (see open questions)
+- optional shape on the plot map, drawn to scale in metres (Phase 2, Q7)
 
 ## Activity (дейност)
 
@@ -66,7 +66,7 @@ Something that was done, on a date. This is the core of the journal.
 - products used, each with an optional dose/concentration
   (e.g. "Бордолезов разтвор 2%", "карбамид 700 г / 10 л")
 - free-text note, photos
-- weather at the time (optional, can be filled automatically)
+- weather at the time (optional, filled automatically from Phase 2, Q8)
 - confidence flag for imported entries that need review
 
 ## Product (препарат / тор)
@@ -80,6 +80,8 @@ A plant protection product or fertilizer.
   rotation advice
 - target problems (мана, брашнеста мана, струпясване, въшки, червеи...)
 - recommended dose, waiting period before harvest (карантинен срок), notes
+- source of the details: link to the БАБХ register entry or label, date
+  checked, entered by hand or looked up (Q10)
 - stock on hand (optional)
 
 ## Note (бележка / знание)

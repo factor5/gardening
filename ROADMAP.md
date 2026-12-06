@@ -9,7 +9,7 @@ Draft. Phases are ordered by value; dates are not set. Feature IDs refer to
 - Answer the questions in [docs/open-questions.md](docs/open-questions.md).
 - Choose the tech stack.
 
-**Done when:** open questions Q1–Q6 are decided and the Phase 1 scope below is
+**Done when:** open questions Q1–Q10 are decided and the Phase 1 scope below is
 agreed.
 
 ## Phase 1: Journal that replaces the Google Doc
@@ -37,7 +37,9 @@ instead of the doc.
 - Harvest calendar (P6)
 - Rotation and waiting-period warnings (R1, R2)
 - Plain-language entry (C4), photos (C5)
-- Plot map, if decided (O6)
+- Plot map drawn in the app (O6)
+- Automatic weather on activities (R5)
+- Product details from the БАБХ register (O8)
 
 **Done when:** the app reliably shows what is due in the coming weeks and
 flags at least rotation and waiting-period issues.

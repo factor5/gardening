@@ -5,19 +5,7 @@ date, the answer and the reason.
 
 ## Open
 
-### Q7. Plot map
-Is a visual map of the garden with plants placed on it wanted, or is a text
-location ("до оградата", "леха 2") enough? If wanted: drawn in the app, or a
-photo/plan image to place markers on?
-
-### Q8. Weather data
-Is automatic weather (history and forecast for the garden's location) wanted?
-Which location precision is acceptable?
-
-### Q10. Product data
-Should the product catalogue include official data (active ingredient, FRAC /
-IRAC group, waiting period) entered by hand, or looked up from a source such as
-the Bulgarian register of plant protection products?
+_None at the moment._
 
 ## Decided
 
@@ -115,3 +103,49 @@ without losing anything written in the meantime.
 keeps its source line, so a re-run adds only new entries and keeps decisions
 already made in the review step. Phase 1 is done when the final import has
 run and a month of garden work is logged only in the app.
+
+### Q7. Plot map (decided 2026-12-06)
+**Answer:** A map of the garden drawn in the app, with plants placed on it.
+
+**Reason:** The owner wants an accurate picture of the plot: beds, rows,
+fence and other features, with each plant at its real position.
+
+**Consequences:** Phase 1 keeps named text locations (O5) so capture and
+import are not delayed. The drawn map (O6) comes in Phase 2: the owner draws
+the plot outline, beds, rows and fixed features to scale (in metres), then
+places plants. Locations get an optional shape on the map, and plants an
+optional position. Moves and removals keep their history on the map. The map
+must be usable on a phone for viewing and placing, even if drawing is easier
+on a desktop.
+
+### Q8. Weather data (decided 2026-12-06)
+**Answer:** Yes, fetched automatically from Phase 2.
+
+**Reason:** Weather explains results (rain after spraying, frost in bloom)
+and is the basis for the weather-aware hints (R3).
+
+**Consequences:** A free source with no API key and with history (e.g.
+Open-Meteo) fills the weather on each activity, including past entries from
+the import. The garden's location is stored at village level (about 1–2 km),
+only in the app's settings. New feature R5 (Phase 2); R3 hints stay in
+Phase 3.
+
+### Q10. Product data (decided 2026-12-06)
+**Answer:** Look up product details in the Bulgarian register of plant
+protection products (БАБХ) where possible; enter them by hand otherwise.
+
+**Reason:** The owner prefers official data and is willing to fill it in by
+hand where a lookup is not available.
+
+**What was found (2026-12-06):** The register is a web search on the БАБХ
+site ([register](https://bfsa.egov.bg/wps/portal/bfsa-web/registers/plant.protection.products)).
+No API or open dataset was found, and БАБХ notes temporary problems keeping
+the electronic register up to date, so it also publishes a supplementary
+list of authorised products.
+
+**Consequences:** Phase 1: products are entered by hand (O2), each with a
+link to its register entry or label. Phase 2: a lookup (O8) that fills
+active ingredient, FRAC / IRAC group, dose and waiting period from the
+register, if the register or the supplementary list can be read reliably;
+this is checked at the start of Phase 2. Data from the register is shown
+with its source and date, and the owner confirms it before it is saved.

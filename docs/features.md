@@ -21,12 +21,13 @@ See [ROADMAP.md](../ROADMAP.md) for phases.
 | # | Feature | Priority |
 | --- | --- | --- |
 | O1 | Plant inventory: species, variety, quantity, location, planting date, source, price, status | Must |
-| O2 | Product catalogue with kind, active ingredient, dose, waiting period | Must |
+| O2 | Product catalogue with kind, active ingredient, dose, waiting period, link to register entry or label | Must |
 | O3 | Species and variety pages with care notes and ripening period | Must |
 | O4 | Per-plant timeline: everything done to this plant | Must |
 | O5 | Locations (beds, rows, zones) | Must |
-| O6 | Plot map: place plants on a drawing of the garden | Should / open question |
+| O6 | Plot map drawn in the app to scale: beds, rows, features, plants placed on it (decided Q7) | Should |
 | O7 | Supplies list (irrigation parts, tools, product stock) | Later |
+| O8 | Fill product details from the БАБХ register, confirmed by the owner (decided Q10) | Should |
 
 ## Find
 
@@ -56,6 +57,7 @@ See [ROADMAP.md](../ROADMAP.md) for phases.
 | R2 | Waiting-period check: product too close to the expected harvest | Should |
 | R3 | Weather-aware hints: rain after spraying, frost during bloom, good spraying days | Later |
 | R4 | AI suggestions based on the garden's history and notes, with sources shown | Later |
+| R5 | Automatic weather on activities, past entries included (decided Q8) | Should |
 
 All recommendations show *why* (which rule or data triggered them) and are
 advice to check against the product label.
