@@ -177,11 +177,16 @@ export const noteLink = sqliteTable(
 		noteId: integer('note_id')
 			.notNull()
 			.references(() => note.id, { onDelete: 'cascade' }),
-		targetType: text('target_type', { enum: ['species', 'variety', 'product'] }).notNull(),
-		targetId: integer('target_id').notNull()
+		/** 'category' = a whole species category, e.g. all pome fruit ("семкови"). */
+		targetType: text('target_type', {
+			enum: ['species', 'variety', 'product', 'category']
+		}).notNull(),
+		targetId: integer('target_id').notNull(),
+		/** For 'category' links: the category; target_id is 0. */
+		targetKey: text('target_key').notNull().default('')
 	},
 	(t) => [
-		primaryKey({ columns: [t.noteId, t.targetType, t.targetId] }),
+		primaryKey({ columns: [t.noteId, t.targetType, t.targetId, t.targetKey] }),
 		index('note_link_target').on(t.targetType, t.targetId)
 	]
 );
@@ -228,13 +233,16 @@ export const activityTarget = sqliteTable(
 		activityId: integer('activity_id')
 			.notNull()
 			.references(() => activity.id, { onDelete: 'cascade' }),
+		/** 'category' = a whole species category ("всички овошки"). */
 		targetType: text('target_type', {
-			enum: ['plant', 'variety', 'species', 'location']
+			enum: ['plant', 'variety', 'species', 'location', 'category']
 		}).notNull(),
-		targetId: integer('target_id').notNull()
+		targetId: integer('target_id').notNull(),
+		/** For 'category' targets: the category; target_id is 0. */
+		targetKey: text('target_key').notNull().default('')
 	},
 	(t) => [
-		primaryKey({ columns: [t.activityId, t.targetType, t.targetId] }),
+		primaryKey({ columns: [t.activityId, t.targetType, t.targetId, t.targetKey] }),
 		index('activity_target_target').on(t.targetType, t.targetId)
 	]
 );

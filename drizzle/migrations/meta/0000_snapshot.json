@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "650591c2-900f-4de3-9962-0c2f0f820acd",
+  "id": "b85387ed-6b70-46fe-8554-c5f05a311ee0",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "activity": {
@@ -206,6 +206,14 @@
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
+        },
+        "target_key": {
+          "name": "target_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "''"
         }
       },
       "indexes": {
@@ -234,13 +242,14 @@
         }
       },
       "compositePrimaryKeys": {
-        "activity_target_activity_id_target_type_target_id_pk": {
+        "activity_target_activity_id_target_type_target_id_target_key_pk": {
           "columns": [
             "activity_id",
             "target_type",
-            "target_id"
+            "target_id",
+            "target_key"
           ],
-          "name": "activity_target_activity_id_target_type_target_id_pk"
+          "name": "activity_target_activity_id_target_type_target_id_target_key_pk"
         }
       },
       "uniqueConstraints": {},
@@ -499,6 +508,14 @@
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
+        },
+        "target_key": {
+          "name": "target_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "''"
         }
       },
       "indexes": {
@@ -527,13 +544,14 @@
         }
       },
       "compositePrimaryKeys": {
-        "note_link_note_id_target_type_target_id_pk": {
+        "note_link_note_id_target_type_target_id_target_key_pk": {
           "columns": [
             "note_id",
             "target_type",
-            "target_id"
+            "target_id",
+            "target_key"
           ],
-          "name": "note_link_note_id_target_type_target_id_pk"
+          "name": "note_link_note_id_target_type_target_id_target_key_pk"
         }
       },
       "uniqueConstraints": {},

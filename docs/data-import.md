@@ -53,6 +53,28 @@ Normalized through an alias table that the user confirms.
 
 **Duplicated headings** (each year heading appears twice). Ignored.
 
+## Checked against the doc (2026-12-06)
+
+The doc was read in full before building the 1a pages. What it changed:
+
+- **No separate plant list.** Plants come from the planting entries in the
+  log ("засадени ..."), the vine list in the Грозде section and the
+  blueberry rows ("от ляво надясно"). The import builds plants from those;
+  each keeps its source line.
+- **Locations are short phrases** ("до вратата", "до оградата", "в лехите",
+  "отвън оградата", "в контейнери"). They become locations, with positions
+  in a row as parts of it.
+- **Whole categories as targets.** Care notes and log entries often speak
+  of семкови, костилкови or "овошки". Notes and activities can therefore
+  link to a whole species category, not only to single species.
+- **Prices are in лв.** Plants keep the price with its currency (BGN for
+  old orders, EUR for new ones).
+- **Links back need heading ids.** The plain-text export has no section
+  ids, so the import reads the doc's HTML export to link each record to its
+  section.
+- **Privacy:** this repository is public. The doc's contents stay out of it:
+  the import reads the doc at run time, and tests use made-up entries.
+
 ## Approach
 
 1. Export the doc (text + images).
