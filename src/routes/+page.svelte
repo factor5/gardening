@@ -13,7 +13,7 @@
 		{ label: m.count_products(), value: data.counts.products, href: resolve('/products') },
 		{ label: m.count_notes(), value: data.counts.notes, href: resolve('/notes') },
 		{ label: m.count_activities(), value: data.counts.activities, href: null },
-		{ label: m.count_review(), value: data.counts.review, href: null }
+		{ label: m.count_review(), value: data.counts.review, href: resolve('/import') }
 	]);
 </script>
 

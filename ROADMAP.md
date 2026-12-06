@@ -36,7 +36,8 @@ and plants, products and notes can be browsed and edited.
 
 **Progress:** app skeleton, login check, BG/EN and themes (PR #2); pages to
 browse and edit species, varieties, plants, locations, products and notes
-(PR #3). Next: the import with its review screen, then nightly backups.
+(PR #3); the Google Doc import with its review screen (PR #4). Next:
+nightly backups.
 
 ### 1b. Logging and timeline
 

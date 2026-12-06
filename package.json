@@ -23,7 +23,10 @@
 		"db:migrate:local": "wrangler d1 migrations apply gardening --local",
 		"db:migrate:remote": "wrangler d1 migrations apply gardening --remote",
 		"deploy": "npm run build && wrangler deploy",
-		"i18n": "paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide --strategy cookie baseLocale --output-structure message-modules --silent"
+		"i18n": "paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide --strategy cookie baseLocale --output-structure message-modules --silent",
+		"import": "node scripts/import.ts",
+		"import:apply:local": "wrangler d1 execute gardening --local --file import/import.sql",
+		"import:apply:remote": "wrangler d1 execute gardening --remote --file import/import.sql"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",

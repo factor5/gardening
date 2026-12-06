@@ -298,3 +298,14 @@ export const reviewItem = sqliteTable('review_item', {
 	decidedAt: text('decided_at'),
 	...timestamps()
 });
+
+/**
+ * Source keys the Google Doc import has already handled. A re-run skips them,
+ * so records edited or deleted in the app are not brought back (Q5).
+ */
+export const importSeen = sqliteTable('import_seen', {
+	sourceKey: text('source_key').primaryKey(),
+	seenAt: text('seen_at')
+		.notNull()
+		.default(sql`(CURRENT_TIMESTAMP)`)
+});

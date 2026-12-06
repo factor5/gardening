@@ -18,7 +18,8 @@
 		{ href: resolve('/species'), label: m.nav_species() },
 		{ href: resolve('/locations'), label: m.nav_locations() },
 		{ href: resolve('/products'), label: m.nav_products() },
-		{ href: resolve('/notes'), label: m.nav_notes() }
+		{ href: resolve('/notes'), label: m.nav_notes() },
+		{ href: resolve('/import'), label: m.nav_import(), badge: data.openReviews }
 	]);
 	const isCurrent = (href: string) =>
 		page.url.pathname === href || page.url.pathname.startsWith(`${href}/`);
@@ -74,6 +75,13 @@
 						class="block rounded-md px-3 py-1.5 hover:bg-stone-100 aria-[current=page]:bg-green-700 aria-[current=page]:text-white dark:hover:bg-stone-800"
 					>
 						{s.label}
+						{#if 'badge' in s && s.badge}
+							<span
+								class="ml-1 rounded-full bg-amber-200 px-1.5 text-xs text-amber-900 tabular-nums dark:bg-amber-800 dark:text-amber-100"
+							>
+								{s.badge}
+							</span>
+						{/if}
 					</a>
 				</li>
 			{/each}
