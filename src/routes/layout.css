@@ -1,0 +1,10 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+
+/* Theme follows the class on <html> (set from the "theme" cookie), not the OS. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+html.dark {
+	color-scheme: dark;
+}

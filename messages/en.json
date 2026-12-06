@@ -1,0 +1,20 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"app_name": "Garden",
+	"nav_home": "Home",
+	"nav_main": "Main menu",
+	"theme_toggle_to_light": "Light theme",
+	"theme_toggle_to_dark": "Dark theme",
+	"language": "Language",
+	"home_title": "The garden at a glance",
+	"home_intro": "Plants, species, locations, products and notes in the garden.",
+	"count_species": "Species",
+	"count_varieties": "Varieties",
+	"count_plants": "Plants",
+	"count_locations": "Locations",
+	"count_products": "Products",
+	"count_notes": "Notes",
+	"count_activities": "Activities",
+	"count_review": "To review from the import",
+	"signed_in_as": "Signed in as {email}"
+}
