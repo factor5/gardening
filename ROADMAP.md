@@ -3,33 +3,62 @@
 Draft. Phases are ordered by value; dates are not set. Feature IDs refer to
 [docs/features.md](docs/features.md).
 
-## Phase 0: Specification (current)
+## Phase 0: Specification (done 2026-12-06)
 
-- Write vision, domain model, features, user flows, import plan.
-- Answer the questions in [docs/open-questions.md](docs/open-questions.md).
-- Choose the tech stack.
-
-**Done when:** open questions Q1–Q10 are decided and the Phase 1 scope below is
-agreed.
+- Vision, domain model, features, user flows, import plan written.
+- All questions in [docs/open-questions.md](docs/open-questions.md) decided.
+- Tech stack chosen (Q9).
+- Phase 1 scope below agreed.
 
 ## Phase 1: Journal that replaces the Google Doc
 
-Capture, organize and find, with all existing history imported.
+Capture, organize and find, with all existing history imported. Scope agreed
+2026-12-06. Built in three milestones; the owner keeps writing in the Google
+Doc until switch-over (Q5), so the data and the import come first and nothing
+is typed twice.
+
+### 1a. Garden data and import
 
 - Plants, varieties, species, locations (O1, O3, O5)
-- Products (O2)
-- Activity logging, phone-friendly (C1, C2, C3)
-- Per-plant timeline (O4)
-- Search and filters, "this time in past years" (F1, F2, F3)
-- Google Doc import with review (D1)
-- Export and backups (D2, D3)
-- Responsive UI, dark theme (G1, G2)
+- Products, entered by hand with a link to the register entry or label (O2)
+- Care notes in Markdown, linked to species, varieties and products (O9);
+  no schemes yet
+- Google Doc import with review, re-runnable (D1), including:
+  - activity log 2020–2026, plants, species, varieties, products, notes
+  - nursery order tables (GoldenPlants): fill each plant's source, price and
+    link; rows that cannot be matched to a plant go to review
+- Nightly backups (D3)
 - Single private login (G3)
-- Bulgarian and English UI (G4)
+- Responsive UI, dark and light theme, Bulgarian and English (G1, G2, G4)
 
-**Done when:** the final import of the Google Doc has run, the doc is archived
-read-only, and the owner logs a whole month of real garden work in the app
-instead of the doc.
+**Done when:** the whole doc imports, the review list can be worked through,
+and plants, products and notes can be browsed and edited.
+
+### 1b. Logging and timeline
+
+- Activity logging, phone-first, with quick free-text notes (C1, C2, C3)
+- Per-plant timeline (O4)
+
+**Done when:** a typical spray is logged on a phone in under 30 seconds and
+shows up on each target plant's timeline.
+
+### 1c. Find and export
+
+- Full-text search and filters (F1, F2)
+- "This time in past years" (F3)
+- Export everything as JSON + Markdown/CSV (D2)
+
+### Not in Phase 1
+
+- Schemes in notes and the planner (P1–P4): Phase 2.
+- Images from the doc: not imported. Each imported record links back to its
+  section in the archived doc, where its images stay. Photos come with C5 in
+  Phase 2.
+- The "Капково" irrigation parts list: dropped, not imported.
+
+**Phase 1 is done when:** the final import of the Google Doc has run, the doc
+is archived read-only, and the owner logs a whole month of real garden work in
+the app instead of the doc.
 
 ## Phase 2: Planning and rules-based recommendations
 

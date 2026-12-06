@@ -10,7 +10,7 @@ Garden ──< Location ──< Plant >── Variety >── Species
                           │
 Species ──< Note (care knowledge, schemes)
 Plan / Task ──> Activity (when done)
-Supply (irrigation parts, tools, stock)
+Supply (tools, stock; later)
 Attachment (photos, links) ──> any of the above
 ```
 
@@ -106,8 +106,8 @@ by hand.
 
 ## Supply (материали)
 
-Things owned or to buy: drip irrigation parts (the "Капково" list), tools,
-product stock. Low priority, but the existing doc has such a list.
+Things owned or to buy: tools, product stock. Low priority (O7, Later).
+The doc's "Капково" irrigation list is not imported.
 
 ## Attachment
 

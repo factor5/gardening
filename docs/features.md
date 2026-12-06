@@ -26,8 +26,9 @@ See [ROADMAP.md](../ROADMAP.md) for phases.
 | O4 | Per-plant timeline: everything done to this plant | Must |
 | O5 | Locations (beds, rows, zones) | Must |
 | O6 | Plot map drawn in the app to scale: beds, rows, features, plants placed on it (decided Q7) | Should |
-| O7 | Supplies list (irrigation parts, tools, product stock) | Later |
+| O7 | Supplies list (tools, product stock) | Later |
 | O8 | Fill product details from the БАБХ register, confirmed by the owner (decided Q10) | Should |
+| O9 | Care notes in Markdown, linked to species, varieties and products; searchable (schemes come with P2) | Must |
 
 ## Find
 

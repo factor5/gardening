@@ -12,15 +12,14 @@ review list instead of being guessed silently.
 | Дейности, Есен, Ноември | fertilizing and seasonal advice | Notes (species / general) |
 | Торове | fertilizer types and links | Products + Notes |
 | 2020 … 2026 | dated activity log | Activities (+ Plants from planting entries) |
-| Order tables (GoldenPlants) | varieties, prices, links | Plants (source, price), Varieties (links) |
+| Order tables (GoldenPlants) | varieties, prices, links | Plants (source, price, link), Varieties (links); unmatched rows go to review |
 | 2022: lists of products by group | мани / болести / инсектициди | Products (kind, targets) |
 | 2022: vegetable list | пипер, лук, чесън... | Species |
-| Пръскане | apple spraying scheme | Note with a scheme |
+| Пръскане | apple spraying scheme | Note (marked as a scheme in Phase 2) |
 | Рязане, Лятна резитба | pruning rules | Notes |
-| Капково | irrigation parts | Supplies (later) |
 | Съвети по видове | per-species notes (ябълки, круша, боровинки, праскови, бадем...) | Notes per species / variety |
 | Грозде | yearly vine cycle, varieties, pergola | Notes, Varieties |
-| Images | photos and screenshots | Attachments |
+| Images | photos and screenshots | Not imported in Phase 1; each record links back to its section in the archived doc |
 
 ## Known data problems
 
